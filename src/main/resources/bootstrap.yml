@@ -1,0 +1,62 @@
+server:
+  port: ${PORT:8082}
+jwt:
+  secret: your-secret-key-here-make-it-long-and-secure
+  expiration: 120000 # 2 minutes in milliseconds
+spring:
+  application:
+    name: sapSalaryEmployees
+    version: "@project.version@"
+  profiles:
+    active: prod
+  cloud:
+    vault:
+      enabled: true
+      host: ${VAULT_HOST:localhost}
+      port: ${VAULT_PORT:8200}
+      scheme: http
+      authentication: TOKEN
+      token: 00000000-0000-0000-0000-000000000000
+      kv:
+        enabled: true
+        application-name: sapSalaryEmployees
+        backend: secret
+        version: 2
+  output:
+    ansi:
+      enabled: ALWAYS
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui/index.html
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+openapi:
+  info:
+    github:
+      url:
+      definition: https://github.com/josephmn/msv-maven-student/blob/main/src/main/resources/openapi.yaml
+    terms: http://swagger.io/terms/
+    contact:
+      name: alberto navarro
+      email: developer.semi senior@example.pe
+      url:
+    servers:
+      url: http://localhost:${server.port}
+      description: Local server Swagger
+
+logging:
+  level:
+    root: INFO
+
+#logging:
+#  level:
+#    com.sap.sapSalaryEmployees: DEBUG
+#    org.springframework.security: DEBUG
+#    org.springframework.web: DEBUG
+#    org.springframework.r2dbc: DEBUG
+#    io.r2dbc.mysql: DEBUG
+#    root: INFO
+#  pattern:
+#    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

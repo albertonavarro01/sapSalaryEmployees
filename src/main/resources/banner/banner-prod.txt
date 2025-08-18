@@ -1,0 +1,17 @@
+${AnsiColor.BRIGHT_RED}#
+#
+# .88b  d88. .d8888. db    db   .88b  d88.  .d8b.  db    db d88888b d8b   db   .d8888.  .d8b.  d8888b. .d8888.  .d8b.  db       .d8b.  d8888b. db    db       ${AnsiColor.BRIGHT_RED}
+# 88'YbdP`88 88'  YP 88    88   88'YbdP`88 d8' `8b 88    88 88'     888o  88   88'  YP d8' `8b 88  `8D 88'  YP d8' `8b 88      d8' `8b 88  `8D `8b  d8'       ${AnsiColor.BRIGHT_YELLOW}
+# 88  88  88 `8bo.   Y8    8P   88  88  88 88ooo88 Y8    8P 88ooooo 88V8o 88   `8bo.   88ooo88 88oodD' `8bo.   88ooo88 88      88ooo88 88oobY'  `8bd8'        ${AnsiColor.BRIGHT_GREEN}
+# 88  88  88   `Y8b. `8b  d8'   88  88  88 88~~~88 `8b  d8' 88~~~~~ 88 V8o88     `Y8b. 88~~~88 88~~~     `Y8b. 88~~~88 88      88~~~88 88`8b      88          ${AnsiColor.BRIGHT_CYAN}
+# 88  88  88 db   8D  `8bd8'    88  88  88 88   88  `8bd8'  88.     88  V888   db   8D 88   88 88      db   8D 88   88 88booo. 88   88 88 `88.    88          ${AnsiColor.BRIGHT_BLUE}
+# YP  YP  YP `8888Y'    YP      YP  YP  YP YP   YP    YP    Y88888P VP   V8P   `8888Y' YP   YP 88      `8888Y' YP   YP Y88888P YP   YP 88   YD    YP          ${AnsiColor.BRIGHT_RED}
+#${AnsiColor.DEFAULT}
+# https://patorjk.com / Colossal | roman
+
+${spring.application.name} ${spring.application.version}
+Powered by Spring Boot ${spring-boot.version}
+
+Java version: ${java.version}
+OS: ${os.name}
+User: ${user.name}

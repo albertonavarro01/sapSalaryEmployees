@@ -1,0 +1,579 @@
+openapi: 3.0.3
+info:
+  title: API de Empleados
+  description: API reactiva para consultar y registrar empleados con detalles salariales.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8082
+tags:
+  - name: employees
+    description: Operations about employees
+  - name: auth
+    description: Operations about authentication
+security:
+  - bearerAuth: []
+paths:
+  /employees:
+    get:
+      tags:
+        - employees
+      summary: Get all employees.
+      security:
+        - bearerAuth: []
+      description: Get all employees status.
+      operationId: getAllEmployees
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponseEmpleadoDto'
+        '400':
+          description: Invalid username supplied
+        '404':
+          description: User not found
+
+    post:
+      tags:
+        - employees
+      summary: Create employees.
+      security:
+        - bearerAuth: []
+      description: Create employees in database.
+      operationId: createEmployees
+      requestBody:
+        description: Created user object
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestEmpleadoDto'
+        required: true
+      responses:
+        '201':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseEmpleadoDto'
+        '400':
+          description: Invalid username supplied
+        '404':
+          description: User not found
+
+  /employees/{id}:
+    get:
+      tags:
+        - employees
+      summary:  employees by ID.
+      security:
+        - bearerAuth: []
+      description: Get employees by ID.
+      operationId: getEmployeesById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Id of employees
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseEmpleadoDto'
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: User not found
+
+    put:
+      tags:
+        - employees
+      summary: Put employees by ID.
+      security:
+        - bearerAuth: []
+      description: Put employees by ID.
+      operationId: updateEmployeesById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Id of employees
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Created user object
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestEmpleadoDto'
+        required: true
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseEmpleadoDto'
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: User not found
+
+    delete:
+      tags:
+        - employees
+      summary: Delete employees id.
+      security:
+        - bearerAuth: []
+      description: Delete employees id.
+      operationId: deleteEmployeesId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: id of empleado.
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: successful operation
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: User not found
+
+  /employees/findByName/{name}:
+    get:
+      tags:
+        - employees
+      summary: Get list employees by name.
+      security:
+        - bearerAuth: []
+      description: Returns a list of employees that match a given name.
+      operationId: getListEmployeesByName
+      parameters:
+        - name: name
+          in: path
+          description: Name employees.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponseEmpleadoDto'
+        '400':
+          description: Invalid name supplied
+        '404':
+          description: listado not found
+
+  /employees/findByLastName/{lastname}:
+    get:
+      tags:
+        - employees
+      summary: Get list employees by last name.
+      security:
+        - bearerAuth: []
+      description: Returns a list of employees that match a given last name.
+      operationId: getListEmployeesByLastName
+      parameters:
+        - name: lastname
+          in: path
+          description: last Name Employees.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponseEmpleadoDto'
+        '400':
+          description: Invalid name supplied
+        '404':
+          description: listado not found
+
+  /auth/register:
+    post:
+      tags:
+        - auth
+      summary: Register user for authenticate.
+      security: []
+      description: Register user for authenticate.
+      operationId: registerUser
+      requestBody:
+        description: Register user object
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseUserDto'
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /auth/ruc/login:
+    post:
+      tags:
+        - auth
+      summary: Authenticate user.
+      security: []
+      description: Authenticate user in database.
+      operationId: loginUser
+      requestBody:
+        description: Authenticate user object
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /auth/findByRuc/{ruc}:
+    get:
+      tags:
+        - auth
+      summary: Get user by RUC.
+      security: []
+      description: Retrieve user details by RUC.
+      operationId: findByRuc
+      parameters:
+        - name: ruc
+          in: path
+          description: RUC of the user to retrieve.
+          required: true
+          schema:
+            type: string
+            minLength: 11
+            maxLength: 11
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseUserDto'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/findByUsername/{name}:
+    get:
+      tags:
+        - auth
+      summary: Get user by username.
+      security: []
+      description: Retrieve user details by username.
+      operationId: findByUsername
+      parameters:
+        - name: name
+          in: path
+          description: Username of the user to retrieve.
+          required: true
+          schema:
+            type: string
+            minLength: 3
+            maxLength: 50
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseUserDto'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/getAllUser:
+    get:
+      tags:
+        - auth
+      summary: Get all user.
+      security:
+        - bearerAuth: []
+      description: Get all user status.
+      operationId: getAllUser
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponseUserDto'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    RequestEmpleadoDto:
+      type: object
+      required:
+        - sapId
+        - nombre
+        - apellidos
+        - fechaEntrada
+        - salarioBrutoAnual
+        - subidaSalarial
+        - fechaSubida
+      properties:
+        sapId:
+          type: integer
+          format: int64
+          example: 12345
+        nombre:
+          type: string
+          example: "Juan"
+        apellidos:
+          type: string
+          example: "Pérez García"
+        fechaEntrada:
+          type: string
+          format: date
+          example: "2020-05-15"
+        salarioBrutoAnual:
+          type: number
+          format: double
+          example: 45000.75
+        subidaSalarial:
+          type: number
+          format: double
+          example: 3000.00
+        fechaSubida:
+          type: string
+          format: date
+          example: "2025-07-01"
+
+    ResponseEmpleadoDto:
+      type: object
+      required:
+        - id
+        - sapId
+        - nombre
+        - apellidos
+        - fechaEntrada
+        - salarioBrutoAnual
+        - subidaSalarial
+        - fechaSubida
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 12345
+        sapId:
+          type: integer
+          format: int64
+          example: 12345
+        nombre:
+          type: string
+          example: "Juan"
+        apellidos:
+          type: string
+          example: "Pérez García"
+        fechaEntrada:
+          type: string
+          format: date
+          example: "2020-05-15"
+        salarioBrutoAnual:
+          type: number
+          format: double
+          example: 45000.75
+        subidaSalarial:
+          type: number
+          format: double
+          example: 3000.00
+        fechaSubida:
+          type: string
+          format: date
+          example: "2025-07-01"
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          example: 'XXX'
+        message:
+          type: string
+          example: 'Error message'
+      required:
+        - code
+        - message
+
+    ResponseDTO:
+      type: object
+      properties:
+        code:
+          type: string
+          example: 'XXX'
+        message:
+          type: string
+          example: 'Message response'
+      required:
+        - code
+        - message
+
+    LoginRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          example: testuser
+        password:
+          type: string
+          example: password123
+
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+        tokenType:
+          type: string
+          example: Bearer
+        username:
+          type: string
+          example: userTest
+        roles:
+          type: array
+          items:
+            type: string
+          example: [USER, ADMIN]
+
+    RegisterRequest:
+      type: object
+      required:
+        - username
+        - password
+        - email
+        - role
+      properties:
+        ruc:
+          type: string
+          example: 12345678901
+        username:
+          type: string
+          minLength: 3
+          maxLength: 20
+          example: testuser
+        password:
+          type: string
+          minLength: 6
+          example: password123
+        email:
+          type: string
+          format: email
+          example: testuser@example.com
+        role:
+          type: string
+          example: USER
+
+    ResponseUserDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        ruc:
+          type: string
+          example: 12345678901
+        username:
+          type: string
+          example: testuser
+        password:
+          type: string
+          example: password123
+        email:
+          type: string
+          format: email
+          example:
+        role:
+          type: string
+          example: USER
+        enabled:
+          type: boolean
+          example: true
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+
+
+
